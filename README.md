@@ -38,14 +38,6 @@ Institution: **Universitas Widya Mandala Surabaya**
 
 ---
 
-## Repository Info
-
-**GitHub repo title:** `umkm-success-prediction`  
-**GitHub repo description:** `Machine learning analysis for predicting MSME/UMKM business success using official IN-FEST 2026 competition data.`  
-**Suggested tags:** `data-science machine-learning kaggle-notebook classification umkm msme scikit-learn python business-analytics infest-2026`
-
----
-
 ## Key Highlights
 
 - Binary classification for UMKM success prediction.
@@ -129,19 +121,13 @@ Kaggle is the recommended environment for the competition because it already inc
 If Python is available in PATH:
 
 ```powershell
-cd D:\CodeSpace\Competition\dsc_umkm_success_submission
+git clone https://github.com/evan-william/umkm-success-prediction.git
+cd umkm-success-prediction
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 jupyter lab
-```
-
-Windows fallback when Python is installed but not available in PATH:
-
-```powershell
-cd D:\CodeSpace\Competition\dsc_umkm_success_submission
-& "C:\Users\Evan\AppData\Local\Programs\Python\Python311\python.exe" -m jupyter lab --notebook-dir "D:\CodeSpace\Competition\dsc_umkm_success_submission"
 ```
 
 Then open:
@@ -153,7 +139,7 @@ notebooks/dsc_umkm_success_kaggle.ipynb
 If a dataset error appears, confirm this file exists:
 
 ```text
-D:\CodeSpace\Competition\dsc_umkm_success_submission\data\umkm_success.csv
+data/umkm_success.csv
 ```
 
 ---
@@ -163,10 +149,16 @@ D:\CodeSpace\Competition\dsc_umkm_success_submission\data\umkm_success.csv
 Run this after installing dependencies:
 
 ```powershell
-pytest
+python -m pytest
 ```
 
-The test checks that the official dataset exists, has the expected schema, has no missing values, and uses a binary `Success` target.
+The test suite validates the schema, row count, missing values, and binary `Success` target using synthetic data. It also checks the official file whenever it is available locally.
+
+To validate your own copy of the official CSV before starting the notebook:
+
+```powershell
+python src/validate_dataset.py
+```
 
 ---
 
